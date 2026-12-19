@@ -1,0 +1,65 @@
+{
+  "dataType": "CVE_RECORD",
+  "dataVersion": "5.2",
+  "cveMetadata": {
+    "cveId": "CAN-2026-2044240",
+    "assignerOrgId": "PLACEHOLDER",
+    "requesterUserId": "00000000-0000-4000-9000-000000000000",
+    "serial": 1,
+    "state": "PUBLISHED"
+  },
+  "containers": {
+    "cna": {
+      "x_theConversation": [{"authorRole": "CNA-LR", "visibility": "public"}],
+      "x_Read_Landing": {"x_Acknowledge": "YES"},
+      "x_Other_CNA": {
+        "x_CNA_Contact": "no",
+        "x_contactedVendorDetails": "FiberHome has no known PSIRT or security contact email. Previous researchers (Pierre Kim 2021, SecuriTeam 2017) have documented inability to reach FiberHome for coordinated disclosure. FiberHome is not listed as a CNA."
+      },
+      "x_Request_Type": {"x_Publication_Request": "YES"},
+      "providerMetadata": {"orgId": "00000000-0000-4000-9000-000000000000"},
+      "problemTypes": [{"descriptions": [
+        {"lang": "en", "description": "CWE-321 Use of Hard-coded Cryptographic Key", "type": "CWE"},
+        {"lang": "en", "description": "CWE-329 Generation of Predictable IV with CBC Mode", "type": "CWE"}
+      ]}],
+      "affected": [{
+        "vendor": "Fiberhome Telecommunication Technologies Co., Ltd.",
+        "product": "HG6246R Router Firmware",
+        "versions": [{"status": "affected", "version": "RP2952", "versionType": "custom"}],
+        "defaultStatus": "unknown"
+      }],
+      "descriptions": [{
+        "lang": "en",
+        "value": "FiberHome HG6246R router firmware RP2952 (compiled 2022-05-31, operator code CHL_MP deployed by Movistar and Mundo Pacifico in Chile) uses two hardcoded AES keys for all cryptographic operations. The web login uses AES-128-CBC with key and IV both set to the string 'opqrstuvwxyz{|}~' (charCodes 111-126), generated deterministically by int_aes_iv() in /js/aes.js which is served without authentication. Credentials stored in the router configuration are encrypted with AES-128-ECB using the key 'ABCDEFGHIJKLMNOP'. Both keys are identical across all HG6246R units regardless of ISP or serial number, and are confirmed shared across the entire FiberHome product family (HG6245D, HG6145F1, AN5506-04-F). The effective key space for both layers is 1 (2^0). An attacker who intercepts HTTP traffic on the LAN can decrypt login credentials trivially since HTTPS is disabled by default.",
+        "supportingMedia": [{"type": "text/html", "base64": false, "value": "FiberHome HG6246R firmware RP2952 uses two hardcoded AES keys: login AES-128-CBC with key=IV='opqrstuvwxyz{|}~' served in public /js/aes.js, and config AES-128-ECB with key='ABCDEFGHIJKLMNOP'. Both are shared across the entire FiberHome product family."}]
+      }],
+      "references": [
+        {"url": "https://github.com/mahumadad/fiberhome-hg6246r-hack"},
+        {"url": "https://github.com/mahumadad/fiberhome-hg6246r-hack/blob/main/docs/CRYPTO.md"}
+      ],
+      "metrics": [{
+        "format": "CVSS",
+        "scenarios": [{"lang": "en", "value": "GENERAL"}],
+        "cvssV4_0": {
+          "version": "4.0",
+          "attackVector": "ADJACENT",
+          "attackComplexity": "LOW",
+          "attackRequirements": "NONE",
+          "privilegesRequired": "NONE",
+          "userInteraction": "NONE",
+          "vulnConfidentialityImpact": "HIGH",
+          "vulnIntegrityImpact": "NONE",
+          "vulnAvailabilityImpact": "NONE",
+          "subConfidentialityImpact": "HIGH",
+          "subIntegrityImpact": "NONE",
+          "subAvailabilityImpact": "NONE",
+          "baseSeverity": "HIGH",
+          "baseScore": 7.1,
+          "vectorString": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N"
+        }
+      }],
+      "source": {"discovery": "EXTERNAL"},
+      "x_generator": {"engine": "CVE-Request-form 0.0.1"}
+    }
+  }
+}

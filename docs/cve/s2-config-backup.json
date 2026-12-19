@@ -1,0 +1,65 @@
+{
+  "dataType": "CVE_RECORD",
+  "dataVersion": "5.2",
+  "cveMetadata": {
+    "cveId": "CAN-2026-2044237",
+    "assignerOrgId": "3198f8b5-c8ce-440a-8930-82840091f644",
+    "requesterUserId": "00000000-0000-4000-9000-000000000000",
+    "serial": 1,
+    "state": "PUBLISHED"
+  },
+  "containers": {
+    "cna": {
+      "x_theConversation": [{"authorRole": "CNA-LR", "visibility": "public"}],
+      "x_Read_Landing": {"x_Acknowledge": "YES"},
+      "x_Other_CNA": {
+        "x_CNA_Contact": "no",
+        "x_contactedVendorDetails": "FiberHome has no known PSIRT or security contact email. Previous researchers (Pierre Kim 2021, SecuriTeam 2017) have documented inability to reach FiberHome for coordinated disclosure. FiberHome is not listed as a CNA."
+      },
+      "x_Request_Type": {"x_Publication_Request": "YES"},
+      "providerMetadata": {"orgId": "00000000-0000-4000-9000-000000000000"},
+      "problemTypes": [{"descriptions": [
+        {"lang": "en", "description": "CWE-862 Missing Authorization", "type": "CWE"},
+        {"lang": "en", "description": "CWE-602 Client-Side Enforcement of Server-Side Security", "type": "CWE"}
+      ]}],
+      "affected": [{
+        "vendor": "Fiberhome Telecommunication Technologies Co., Ltd.",
+        "product": "HG6246R Router Firmware",
+        "versions": [{"status": "affected", "version": "RP2952", "versionType": "custom"}],
+        "defaultStatus": "unknown"
+      }],
+      "descriptions": [{
+        "lang": "en",
+        "value": "FiberHome HG6246R router firmware RP2952 (compiled 2022-05-31, operator code CHL_MP deployed by Movistar and Mundo Pacifico in Chile) allows a low-privilege user (level 0, default credentials user/user1234) to trigger the generation and download of the full router configuration backup via the down_cfgfile AJAX method and the /cgi-bin/download?usrconfig_conf endpoint. The access.js client-side control restricts the backup page to admin (level 2), but the backend CGI handlers perform no server-side authorization check. The downloaded backup contains the complete router configuration including WiFi PSK, TR-069 credentials, and the admin password encrypted with a known shared key (see related findings for trivial decryption).",
+        "supportingMedia": [{"type": "text/html", "base64": false, "value": "FiberHome HG6246R firmware RP2952 allows a low-privilege user to download the full configuration backup via down_cfgfile and /cgi-bin/download?usrconfig_conf without server-side authorization. The backup contains WiFi PSK, TR-069 credentials, and the admin password."}]
+      }],
+      "references": [
+        {"url": "https://github.com/mahumadad/fiberhome-hg6246r-hack"},
+        {"url": "https://github.com/mahumadad/fiberhome-hg6246r-hack/blob/main/docs/FINDINGS.md"}
+      ],
+      "metrics": [{
+        "format": "CVSS",
+        "scenarios": [{"lang": "en", "value": "GENERAL"}],
+        "cvssV4_0": {
+          "version": "4.0",
+          "attackVector": "ADJACENT",
+          "attackComplexity": "LOW",
+          "attackRequirements": "NONE",
+          "privilegesRequired": "LOW",
+          "userInteraction": "NONE",
+          "vulnConfidentialityImpact": "HIGH",
+          "vulnIntegrityImpact": "NONE",
+          "vulnAvailabilityImpact": "NONE",
+          "subConfidentialityImpact": "HIGH",
+          "subIntegrityImpact": "NONE",
+          "subAvailabilityImpact": "NONE",
+          "baseSeverity": "MEDIUM",
+          "baseScore": 6.1,
+          "vectorString": "CVSS:4.0/AV:A/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N"
+        }
+      }],
+      "source": {"discovery": "EXTERNAL"},
+      "x_generator": {"engine": "CVE-Request-form 0.0.1"}
+    }
+  }
+}

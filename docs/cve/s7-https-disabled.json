@@ -1,0 +1,64 @@
+{
+  "dataType": "CVE_RECORD",
+  "dataVersion": "5.2",
+  "cveMetadata": {
+    "cveId": "CAN-2026-2044242",
+    "assignerOrgId": "PLACEHOLDER",
+    "requesterUserId": "00000000-0000-4000-9000-000000000000",
+    "serial": 1,
+    "state": "PUBLISHED"
+  },
+  "containers": {
+    "cna": {
+      "x_theConversation": [{"authorRole": "CNA-LR", "visibility": "public"}],
+      "x_Read_Landing": {"x_Acknowledge": "YES"},
+      "x_Other_CNA": {
+        "x_CNA_Contact": "no",
+        "x_contactedVendorDetails": "FiberHome has no known PSIRT or security contact email. Previous researchers (Pierre Kim 2021, SecuriTeam 2017) have documented inability to reach FiberHome for coordinated disclosure. FiberHome is not listed as a CNA."
+      },
+      "x_Request_Type": {"x_Publication_Request": "YES"},
+      "providerMetadata": {"orgId": "00000000-0000-4000-9000-000000000000"},
+      "problemTypes": [{"descriptions": [
+        {"lang": "en", "description": "CWE-319 Cleartext Transmission of Sensitive Information", "type": "CWE"}
+      ]}],
+      "affected": [{
+        "vendor": "Fiberhome Telecommunication Technologies Co., Ltd.",
+        "product": "HG6246R Router Firmware",
+        "versions": [{"status": "affected", "version": "RP2952", "versionType": "custom"}],
+        "defaultStatus": "unknown"
+      }],
+      "descriptions": [{
+        "lang": "en",
+        "value": "FiberHome HG6246R router firmware RP2952 (compiled 2022-05-31, operator code CHL_MP deployed by Movistar and Mundo Pacifico in Chile) ships with HTTPS disabled (httpsenable=0 as confirmed by the get_web_config endpoint) and provides no user-accessible mechanism to enable it. All web management traffic, including login credentials encrypted with a known hardcoded AES key (see related findings), is transmitted in cleartext over HTTP on port 80. Any device on the LAN can passively capture and, combined with the publicly known AES key served in /js/aes.js, decrypt login credentials.",
+        "supportingMedia": [{"type": "text/html", "base64": false, "value": "FiberHome HG6246R firmware RP2952 ships with HTTPS disabled and no user toggle. All web traffic including AES-encrypted credentials (with a known public key) goes in cleartext over HTTP port 80."}]
+      }],
+      "references": [
+        {"url": "https://github.com/mahumadad/fiberhome-hg6246r-hack"},
+        {"url": "https://github.com/mahumadad/fiberhome-hg6246r-hack/blob/main/docs/FINDINGS.md"}
+      ],
+      "metrics": [{
+        "format": "CVSS",
+        "scenarios": [{"lang": "en", "value": "GENERAL"}],
+        "cvssV4_0": {
+          "version": "4.0",
+          "attackVector": "ADJACENT",
+          "attackComplexity": "LOW",
+          "attackRequirements": "NONE",
+          "privilegesRequired": "NONE",
+          "userInteraction": "NONE",
+          "vulnConfidentialityImpact": "LOW",
+          "vulnIntegrityImpact": "NONE",
+          "vulnAvailabilityImpact": "NONE",
+          "subConfidentialityImpact": "NONE",
+          "subIntegrityImpact": "NONE",
+          "subAvailabilityImpact": "NONE",
+          "baseSeverity": "MEDIUM",
+          "baseScore": 5.3,
+          "vectorString": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+        }
+      }],
+      "source": {"discovery": "EXTERNAL"},
+      "x_generator": {"engine": "CVE-Request-form 0.0.1"}
+    }
+  }
+}

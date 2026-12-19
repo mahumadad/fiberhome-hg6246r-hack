@@ -1,0 +1,65 @@
+{
+  "dataType": "CVE_RECORD",
+  "dataVersion": "5.2",
+  "cveMetadata": {
+    "cveId": "CAN-2026-2044241",
+    "assignerOrgId": "PLACEHOLDER",
+    "requesterUserId": "00000000-0000-4000-9000-000000000000",
+    "serial": 1,
+    "state": "PUBLISHED"
+  },
+  "containers": {
+    "cna": {
+      "x_theConversation": [{"authorRole": "CNA-LR", "visibility": "public"}],
+      "x_Read_Landing": {"x_Acknowledge": "YES"},
+      "x_Other_CNA": {
+        "x_CNA_Contact": "no",
+        "x_contactedVendorDetails": "FiberHome has no known PSIRT or security contact email. Previous researchers (Pierre Kim 2021, SecuriTeam 2017) have documented inability to reach FiberHome for coordinated disclosure. FiberHome is not listed as a CNA."
+      },
+      "x_Request_Type": {"x_Publication_Request": "YES"},
+      "providerMetadata": {"orgId": "00000000-0000-4000-9000-000000000000"},
+      "problemTypes": [{"descriptions": [
+        {"lang": "en", "description": "CWE-862 Missing Authorization", "type": "CWE"},
+        {"lang": "en", "description": "CWE-307 Improper Restriction of Excessive Authentication Attempts", "type": "CWE"}
+      ]}],
+      "affected": [{
+        "vendor": "Fiberhome Telecommunication Technologies Co., Ltd.",
+        "product": "HG6246R Router Firmware",
+        "versions": [{"status": "affected", "version": "RP2952", "versionType": "custom"}],
+        "defaultStatus": "unknown"
+      }],
+      "descriptions": [{
+        "lang": "en",
+        "value": "FiberHome HG6246R router firmware RP2952 (compiled 2022-05-31, operator code CHL_MP deployed by Movistar and Mundo Pacifico in Chile) exposes the admin_management endpoint (used for changing the admin password) to low-privilege user sessions (level 0, default user/user1234). While the endpoint validates old_password before allowing a change, it does not verify that the caller has admin privileges. Unlike the do_login endpoint which locks out after 3 failed attempts, there is no rate limiting on admin_management, allowing unlimited password guessing attempts against the admin password from a low-privilege session. The endpoint also leaks implementation details through differential error codes (errorCode -1 for wrong password vs -4 for missing username parameter).",
+        "supportingMedia": [{"type": "text/html", "base64": false, "value": "FiberHome HG6246R firmware RP2952 exposes admin_management to low-privilege sessions without authorization checks or rate limiting, enabling unlimited admin password brute-force from default user/user1234 account."}]
+      }],
+      "references": [
+        {"url": "https://github.com/mahumadad/fiberhome-hg6246r-hack"},
+        {"url": "https://github.com/mahumadad/fiberhome-hg6246r-hack/blob/main/docs/FINDINGS.md"}
+      ],
+      "metrics": [{
+        "format": "CVSS",
+        "scenarios": [{"lang": "en", "value": "GENERAL"}],
+        "cvssV4_0": {
+          "version": "4.0",
+          "attackVector": "ADJACENT",
+          "attackComplexity": "LOW",
+          "attackRequirements": "NONE",
+          "privilegesRequired": "LOW",
+          "userInteraction": "NONE",
+          "vulnConfidentialityImpact": "LOW",
+          "vulnIntegrityImpact": "LOW",
+          "vulnAvailabilityImpact": "NONE",
+          "subConfidentialityImpact": "NONE",
+          "subIntegrityImpact": "NONE",
+          "subAvailabilityImpact": "NONE",
+          "baseSeverity": "MEDIUM",
+          "baseScore": 5.1,
+          "vectorString": "CVSS:4.0/AV:A/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+        }
+      }],
+      "source": {"discovery": "EXTERNAL"},
+      "x_generator": {"engine": "CVE-Request-form 0.0.1"}
+    }
+  }
+}

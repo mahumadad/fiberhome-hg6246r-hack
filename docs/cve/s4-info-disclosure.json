@@ -1,0 +1,66 @@
+{
+  "dataType": "CVE_RECORD",
+  "dataVersion": "5.2",
+  "cveMetadata": {
+    "cveId": "CAN-2026-2044239",
+    "assignerOrgId": "PLACEHOLDER",
+    "requesterUserId": "00000000-0000-4000-9000-000000000000",
+    "serial": 1,
+    "state": "PUBLISHED"
+  },
+  "containers": {
+    "cna": {
+      "x_theConversation": [{"authorRole": "CNA-LR", "visibility": "public"}],
+      "x_Read_Landing": {"x_Acknowledge": "YES"},
+      "x_Other_CNA": {
+        "x_CNA_Contact": "no",
+        "x_contactedVendorDetails": "FiberHome has no known PSIRT or security contact email. Previous researchers (Pierre Kim 2021, SecuriTeam 2017) have documented inability to reach FiberHome for coordinated disclosure. FiberHome is not listed as a CNA."
+      },
+      "x_Request_Type": {"x_Publication_Request": "YES"},
+      "providerMetadata": {"orgId": "00000000-0000-4000-9000-000000000000"},
+      "problemTypes": [{"descriptions": [
+        {"lang": "en", "description": "CWE-306 Missing Authentication for Critical Function", "type": "CWE"},
+        {"lang": "en", "description": "CWE-200 Exposure of Sensitive Information to an Unauthorized Actor", "type": "CWE"}
+      ]}],
+      "affected": [{
+        "vendor": "Fiberhome Telecommunication Technologies Co., Ltd.",
+        "product": "HG6246R Router Firmware",
+        "versions": [{"status": "affected", "version": "RP2952", "versionType": "custom"}],
+        "defaultStatus": "unknown"
+      }],
+      "descriptions": [{
+        "lang": "en",
+        "value": "FiberHome HG6246R router firmware RP2952 (compiled 2022-05-31, operator code CHL_MP deployed by Movistar and Mundo Pacifico in Chile) exposes 22 or more AJAX endpoints on /cgi-bin/ajax that return sensitive device and network information without requiring any authentication. An unauthenticated attacker on the LAN can enumerate all connected hosts (MAC address, IP, hostname via get_lan_status), read the full connection tracking table with 900+ active connections (get_route_info), obtain the device serial number, MAC address, firmware version, kernel version, TR-069 ACS URL (get_base_info), admin username and LOID (get_factory_mode), DHCP pool configuration (get_ipv4_lan_info), and session timeout and HTTPS status (get_web_config) with simple GET requests and no session cookie.",
+        "supportingMedia": [{"type": "text/html", "base64": false, "value": "FiberHome HG6246R firmware RP2952 exposes 22+ AJAX endpoints that return sensitive device and network information without authentication, including all LAN hosts, the conntrack table, serial number, firmware version, TR-069 ACS URL, and admin username."}]
+      }],
+      "references": [
+        {"url": "https://github.com/mahumadad/fiberhome-hg6246r-hack"},
+        {"url": "https://github.com/mahumadad/fiberhome-hg6246r-hack/blob/main/docs/FINDINGS.md"},
+        {"url": "https://github.com/mahumadad/fiberhome-hg6246r-hack/blob/main/scripts/fhscan.py"}
+      ],
+      "metrics": [{
+        "format": "CVSS",
+        "scenarios": [{"lang": "en", "value": "GENERAL"}],
+        "cvssV4_0": {
+          "version": "4.0",
+          "attackVector": "ADJACENT",
+          "attackComplexity": "LOW",
+          "attackRequirements": "NONE",
+          "privilegesRequired": "NONE",
+          "userInteraction": "NONE",
+          "vulnConfidentialityImpact": "HIGH",
+          "vulnIntegrityImpact": "NONE",
+          "vulnAvailabilityImpact": "NONE",
+          "subConfidentialityImpact": "LOW",
+          "subIntegrityImpact": "NONE",
+          "subAvailabilityImpact": "NONE",
+          "baseSeverity": "MEDIUM",
+          "baseScore": 6.9,
+          "vectorString": "CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:L/SI:N/SA:N"
+        }
+      }],
+      "source": {"discovery": "EXTERNAL"},
+      "x_generator": {"engine": "CVE-Request-form 0.0.1"}
+    }
+  }
+}

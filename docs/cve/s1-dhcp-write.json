@@ -1,0 +1,65 @@
+{
+  "dataType": "CVE_RECORD",
+  "dataVersion": "5.2",
+  "cveMetadata": {
+    "cveId": "CAN-2026-2044234",
+    "assignerOrgId": "3198f8b5-c8ce-440a-8930-82840091f644",
+    "requesterUserId": "00000000-0000-4000-9000-000000000000",
+    "serial": 1,
+    "state": "PUBLISHED"
+  },
+  "containers": {
+    "cna": {
+      "x_theConversation": [{"authorRole": "CNA-LR", "visibility": "public"}],
+      "x_Read_Landing": {"x_Acknowledge": "YES"},
+      "x_Other_CNA": {
+        "x_CNA_Contact": "no",
+        "x_contactedVendorDetails": "FiberHome has no known PSIRT or security contact email. Previous researchers (Pierre Kim 2021, SecuriTeam 2017) have documented inability to reach FiberHome for coordinated disclosure. FiberHome is not listed as a CNA."
+      },
+      "x_Request_Type": {"x_Publication_Request": "YES"},
+      "providerMetadata": {"orgId": "00000000-0000-4000-9000-000000000000"},
+      "problemTypes": [{"descriptions": [
+        {"lang": "en", "description": "CWE-862 Missing Authorization", "type": "CWE"},
+        {"lang": "en", "description": "CWE-602 Client-Side Enforcement of Server-Side Security", "type": "CWE"}
+      ]}],
+      "affected": [{
+        "vendor": "Fiberhome Telecommunication Technologies Co., Ltd.",
+        "product": "HG6246R Router Firmware",
+        "versions": [{"status": "affected", "version": "RP2952", "versionType": "custom"}],
+        "defaultStatus": "unknown"
+      }],
+      "descriptions": [{
+        "lang": "en",
+        "value": "FiberHome HG6246R router firmware RP2952 (compiled 2022-05-31, operator code CHL_MP deployed by Movistar and Mundo Pacifico in Chile) relies on client-side JavaScript (access.js) to restrict access to the DHCP configuration page, but the backend CGI handler for set_dhcp_lan_info does not validate the caller's privilege level. An attacker with access to the default low-privilege account (user/user1234, level 0) can create, modify, and delete static DHCP reservations by sending direct HTTP POST requests to /cgi-bin/ajax, bypassing the client-side restriction entirely. This can lead to IP conflict denial-of-service, gateway impersonation via assigning the router's IP to a rogue device (man-in-the-middle), or exhaustion of the 32-entry reservation table preventing legitimate admin use.",
+        "supportingMedia": [{"type": "text/html", "base64": false, "value": "FiberHome HG6246R router firmware RP2952 relies on client-side JavaScript (access.js) to restrict DHCP configuration to admin, but the backend CGI handler for set_dhcp_lan_info does not validate the caller's privilege level. A low-privilege user (default user/user1234) can create, modify, and delete static DHCP reservations via direct HTTP requests to /cgi-bin/ajax."}]
+      }],
+      "references": [
+        {"url": "https://github.com/mahumadad/fiberhome-hg6246r-hack"},
+        {"url": "https://github.com/mahumadad/fiberhome-hg6246r-hack/blob/main/docs/FINDINGS.md"}
+      ],
+      "metrics": [{
+        "format": "CVSS",
+        "scenarios": [{"lang": "en", "value": "GENERAL"}],
+        "cvssV4_0": {
+          "version": "4.0",
+          "attackVector": "ADJACENT",
+          "attackComplexity": "LOW",
+          "attackRequirements": "NONE",
+          "privilegesRequired": "LOW",
+          "userInteraction": "NONE",
+          "vulnConfidentialityImpact": "NONE",
+          "vulnIntegrityImpact": "HIGH",
+          "vulnAvailabilityImpact": "HIGH",
+          "subConfidentialityImpact": "NONE",
+          "subIntegrityImpact": "LOW",
+          "subAvailabilityImpact": "LOW",
+          "baseSeverity": "HIGH",
+          "baseScore": 7.3,
+          "vectorString": "CVSS:4.0/AV:A/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:H/SC:N/SI:L/SA:L"
+        }
+      }],
+      "source": {"discovery": "EXTERNAL"},
+      "x_generator": {"engine": "CVE-Request-form 0.0.1"}
+    }
+  }
+}
